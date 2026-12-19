@@ -44,6 +44,8 @@
             const scala = Math.min(.9 * Math.min(510, .94 * innerWidth) / francobollo.offsetWidth, .4 * innerHeight / francobollo.offsetHeight);
             const staccato = [0, -14, 0, 0, 1.12];
             const di_taglio = [0, 0, 90 * verso, 0, scala];
+            // translateZ porta il francobollo davanti agli altri: Safari ordina in profondità
+            // i livelli 3D, e la metà che ruota all'indietro finirebbe dietro ai vicini.
             // Tre pose (a → b → c) con il cambio a `quando`; `viaggio` dice quanta strada è fatta.
             // `attesa` tiene ferma la prima posa, in millisecondi, prima dei `durata` del volo.
             const tratta = (a, b, c, quando, e1, e2, viaggio, attesa, durata, fill) => {
@@ -51,7 +53,7 @@
                 const pose = Array.from({ length: 17 }, (_, i) => {
                     const t = i / 16;
                     const p = t < quando ? misto(a, b, e1(t / quando)) : misto(b, c, e2((t - quando) / (1 - quando)));
-                    return { offset: inizio + (1 - inizio) * t, transform: `translate(${p[0] + x * viaggio(t)}px,${p[1] + y * viaggio(t)}px) perspective(900px) rotateY(${p[2]}deg) rotate(${p[3]}rad) scale(${p[4]})` };
+                    return { offset: inizio + (1 - inizio) * t, transform: `translate(${p[0] + x * viaggio(t)}px,${p[1] + y * viaggio(t)}px) translateZ(400px) perspective(900px) rotateY(${p[2]}deg) rotate(${p[3]}rad) scale(${p[4]})` };
                 });
                 if (inizio) pose.unshift({ ...pose[0], offset: 0 });
                 return francobollo.animate(pose, { duration: attesa + durata, fill });

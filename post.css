@@ -18,15 +18,16 @@ nav strong{font:bold 12.5cqw Georgia,serif;letter-spacing:-.065em;padding:6% 0}
 :focus-visible{outline:3px solid;outline-offset:6px}
 [popover]{border:0;width:min(510px,94vw);max-height:92dvh;background:#fff9eb;color:var(--ink);padding:clamp(20px,4vw,48px);text-align:left;line-height:1.55;border-top:12px solid var(--p);overscroll-behavior:contain}
 [popover]{transition:transform .2s cubic-bezier(.6,0,.9,.4),overlay .2s allow-discrete,display .2s allow-discrete}
-[popover]:not(:popover-open){transform:perspective(1400px) rotateY(calc(var(--d,1)*-90deg)) scale(.6)}
-[popover]:popover-open{transform:perspective(1400px) rotateY(0deg) scale(1);animation:gira .83s linear}
-@keyframes gira{0%,46%{transform:perspective(1400px) rotateY(calc(var(--d,1)*-90deg)) scale(.6);animation-timing-function:cubic-bezier(.2,1.2,.35,1)}}
-[popover]::backdrop{background:#10193999;opacity:0;transition:opacity .25s,overlay .25s allow-discrete,display .25s allow-discrete}
-[popover]:popover-open::backdrop{opacity:1;animation:velo .57s linear}
+[popover]:not(:popover-open){transform:translateZ(600px) perspective(1400px) rotateY(calc(var(--d,1)*-90deg)) scale(.6)}
+[popover]:popover-open{transform:translateZ(600px) perspective(1400px) rotateY(0deg) scale(1);animation:gira .83s linear}
+@keyframes gira{0%,46%{transform:translateZ(600px) perspective(1400px) rotateY(calc(var(--d,1)*-90deg)) scale(.6);animation-timing-function:cubic-bezier(.2,1.2,.35,1)}}
+[popover]{z-index:4}
+body:after{content:"";position:fixed;inset:0;z-index:2;background:#10193999;opacity:0;pointer-events:none;transition:opacity .25s}
+body:has(:popover-open):after{opacity:1;animation:velo .57s linear}
 @keyframes velo{0%,56%{opacity:0;animation-timing-function:ease}}
-[popover]:not(:popover-open)>button{position:relative}
+[popover]:not(:popover-open)>button{position:relative;top:8px;left:-18px}
 [popover]:popover-open>button{animation:libero .83s}
-@keyframes libero{0%,99%{position:relative}}
+@keyframes libero{from,to{position:relative;top:8px;left:-18px}}
 section button{position:absolute;right:10px;top:8px;font-size:30px;width:44px;height:44px}
 small{font:15px 'JetBrains Mono',monospace}
 h2{font-size:clamp(34px,6vw,54px);margin:24px 0}
@@ -55,7 +56,7 @@ nav button:nth-child(5) strong{font-size:8cqw;padding:0 0 3%}
 nav span{font-size:max(8px,6cqw)}
 nav b{font-size:max(11px,8cqw)}
 }
-@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
 nav b{white-space:nowrap}
 nav span,nav strong{box-shadow:0 1px var(--p),0 -1px var(--p)}
 nav span{font-size:max(10px,6cqw)}
